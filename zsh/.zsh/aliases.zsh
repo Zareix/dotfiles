@@ -23,7 +23,8 @@ alias d="docker"
 alias dc="docker compose"
 alias dup="docker compose up -d"
 alias k="kubectl"
-# alias dup-dev="docker compose -f docker-compose.dev.yml up -d"
+alias brew-update="brew update && brew upgrade && brew cleanup"
+alias npkill="bunx npkill -s last-mod"
 
 if [ "$EUID" -eq 0 ]; then
     alias sudo=""
@@ -86,6 +87,32 @@ function px() {
         command bunx "$@"
     fi
 }
+
+_p() {
+    if [[ -f pnpm-lock.yaml ]]; then
+        words[1]="pnpm"
+    elif [[ -f yarn.lock ]]; then
+        words[1]="yarn"
+    elif [[ -f package-lock.json ]]; then
+        words[1]="npm"
+    else
+        words[1]="bun"
+    fi
+    _normal
+}
+compdef _p p
+
+_px() {
+    if [[ -f pnpm-lock.yaml ]]; then
+        words[1]="pnpx"
+    elif [[ -f yarn.lock ]] || [[ -f package-lock.json ]]; then
+        words[1]="npx"
+    else
+        words[1]="bunx"
+    fi
+    _normal
+}
+compdef _px px
 
 function pyenv() {
     if [ ! -d ".venv" ]; then

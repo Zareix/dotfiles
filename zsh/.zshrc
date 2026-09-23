@@ -13,6 +13,8 @@ fi
 
 source "$P10K_HOME/powerlevel10k.zsh-theme"
 
+autoload -Uz compinit && compinit
+
 [[ -f ~/.zsh/env.zsh ]] && source ~/.zsh/env.zsh
 [[ -f ~/.zsh/aliases.zsh ]] && source ~/.zsh/aliases.zsh
 [[ -f ~/.zsh/distro.zsh ]] && source ~/.zsh/distro.zsh
