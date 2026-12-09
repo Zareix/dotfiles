@@ -60,6 +60,7 @@
     my_bun_version
     my_node_version
     my_go_version
+    my_rust_version
     my_terraform_version
     my_docker_context
     my_check_reboot

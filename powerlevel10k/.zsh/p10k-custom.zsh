@@ -52,7 +52,7 @@ function prompt_my_bun_version() {
   local version=""
   if detect_filenames "bun.lock*"; then
     vtemp=$(bun --version 2>/dev/null || echo "unknown")
-    version="🍞 $vtemp"
+    version="🥟 $vtemp"
   fi
   p10k segment -t "$version" -f sandybrown
 }
@@ -64,6 +64,15 @@ function prompt_my_go_version() {
     version="🐹 $vtemp"
   fi
   p10k segment -t "$version" -f cyan
+}
+
+function prompt_my_rust_version() {
+  local version=""
+  if detect_filenames "Cargo.toml|Cargo.lock|rust-toolchain.toml" || detect_file_extensions "*.rs"; then
+    vtemp=$(rustc --version 2>/dev/null | awk '{print $2}' || echo "unknown")
+    version="🦀 $vtemp"
+  fi
+  p10k segment -t "$version" -f 208
 }
 
 function prompt_my_node_version() {
