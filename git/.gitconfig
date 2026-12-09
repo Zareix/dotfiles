@@ -1,14 +1,13 @@
 [user]
 	email = raphcatarino@gmail.com
 	name = Raphaël C.
-	signingKey = 
 [core]
-  excludesFile = ~/.mygitignore
+	excludesFile = ~/.mygitignore
 	ignorecase = false
 [init]
-  defaultBranch = main
+	defaultBranch = main
 [pull]
-  rebase = false
+	rebase = false
 [gpg]
 	program = gpg
 	format = openpgp
@@ -18,6 +17,7 @@
 	forceSignAnnotated = false
 [gpg "ssh"]
 	program = ssh-keygen
-	allowedSignersFile = 
 [credential]
-  helper = store
+	helper = store
+[include]
+	path = ~/.gitconfig.local
