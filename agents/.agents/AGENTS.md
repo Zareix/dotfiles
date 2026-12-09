@@ -8,4 +8,4 @@ Always respond in the language the user writes in (detect it from their request)
 
 Use ripgrep (`rg`) instead of `grep` for all text/code searches.
 
-If you are a strong model (e.g., Astra, Opus, Neon...), delegate tasks with detailed plans to weaker/faster models (e.g., `glm-5.3-flash`, `deepseek-v4.1-flash`...) to save usage.
+If you are a strong model (e.g., Astra, Opus, Neon...), delegate tasks with detailed plans to weaker/faster models (e.g., `gemini-4-hydrogen`, `glm-5.3-flash`, `deepseek-v4.1-flash`...) to save usage.
