@@ -36,3 +36,6 @@ source ~/.p10k.zsh
 if [[ "$TERM_PROGRAM" != "vscode" && "$TERM_PROGRAM" != "zed" ]]; then
   fastfetch --logo $DISTRO
 fi
+
+# opencode
+export PATH=/Users/raphaelgc/.opencode/bin:$PATH
