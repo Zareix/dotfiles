@@ -1,10 +1,10 @@
 # AGENTS.md
 
-Cross-platform personal dotfiles (macOS & Linux), deployed locally via **GNU Stow** and consumed on NixOS as a **Home Manager Nix flake module** (`flake.nix` → `homeManagerModules.default`).
+Cross-platform personal dotfiles (macOS & Linux), consumed on NixOS and macOS (`nix-darwin`) as a **Home Manager Nix flake module** (`flake.nix` → `homeManagerModules.default`).
 
 ## Structure
 
-Each top-level package directory mirrors `$HOME` for GNU Stow and `flake.nix`:
+Each top-level package directory mirrors `$HOME` for `flake.nix`:
 
 - **Shared packages**:
   - `git/`: `.gitconfig` (includes `~/.gitconfig.local`), `.mygitignore`
@@ -16,21 +16,17 @@ Each top-level package directory mirrors `$HOME` for GNU Stow and `flake.nix`:
 - **OS-specific packages**:
   - `macos/`: `.zprofile`, `.zsh/macos.zsh`, `.gitconfig.local` (SSH commit signing), `.config/nix/nix.conf`, `.agents/skills/reminders-to-issues/` (Apple Reminders skill)
   - `linux/`: `.tmux.conf`, `.zsh/linux.zsh`
-- **Scripts & Flake** (not Stow packages):
-  - `stow-macos.sh`: stows shared + `macos` + `agents`, and symlinks `~/.agents/AGENTS.md` & `~/.agents/skills` into `~/.gemini`, `~/.config/opencode`, `~/.claude`, and `~/.codex`.
-  - `stow-linux.sh`: stows shared + `linux`.
+- **Flake**:
   - `flake.nix`: exposes `homeManagerModules.default` (`dotfiles.enable`, `dotfiles.packages`), consumed by `github:Zareix/nixos`.
 
 ## Commands
 
-- **Apply on macOS**: `./stow-macos.sh`
-- **Apply on Linux (non-NixOS)**: `./stow-linux.sh`
 - **Validate Nix flake**: `nix flake show` (or `nix flake check`)
-- **Propagate to NixOS** (after pushing): run `nix flake update dotfiles` in `~/nixos`.
+- **Propagate to macOS / NixOS** (after pushing): run `nix flake update dotfiles` in `~/nixos` (then `nh darwin switch` on macOS or `nh os switch .` on NixOS).
 
 ## Conventions & Guardrails
 
-- **Stow & Home Manager compatibility**: `flake.nix` recursively maps *every* file inside each listed package directory into `home.file` (without filtering). Do not place unrelated files (notes, `.DS_Store`, temporary scripts) inside Stow package directories, or they will be symlinked directly into `$HOME` on NixOS.
+- **Home Manager compatibility**: `flake.nix` recursively maps *every* file inside each listed package directory into `home.file` (without filtering). Do not place unrelated files (notes, `.DS_Store`, temporary scripts) inside package directories, or they will be symlinked directly into `$HOME`.
 - **OS separation**: keep `zsh/.zshrc`, `zsh/.zsh/*`, and `git/.gitconfig` portable across macOS and Linux. Put macOS-only paths/aliases/env (Homebrew, `/Users/raphaelgc`, OrbStack, AppleScript) in `macos/.zsh/macos.zsh` and Linux-only config in `linux/.zsh/linux.zsh`.
 - **Agent rules & skills**:
   - Global rules go in `agents/.agents/AGENTS.md`.
