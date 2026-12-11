@@ -2,13 +2,13 @@
 source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 
 # Load cargo/rust
-. "$HOME/.cargo/env"
+[[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 
 # Load libpq
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
 # pnpm
-export PNPM_HOME="/Users/raphaelgc/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
 *":$PNPM_HOME:"*) ;;
 *) export PATH="$PNPM_HOME:$PATH" ;;
@@ -22,20 +22,18 @@ export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 export GOPATH="$HOME/go"
 export PATH="$GOPATH/bin:$PATH"
 
-export PATH="/Users/raphaelgc/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # sops
 export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
 
-alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
-alias batcat="bat"
 alias bwsession="bwses"
 alias bwunlock="bwses"
-alias python3="python3.13"
-alias oif="open $PWD"
-alias ofd="open $PWD"
+alias oif="open ."
+alias ofd="open ."
 alias rm="trash"
-alias bumpversion="/Users/raphaelgc/Developer/PROJECTS/bump-version/bin/bump-version"
+alias brew-update="brew update && brew upgrade && brew cleanup"
+alias bumpversion="$HOME/Developer/PROJECTS/bump-version/bin/bump-version"
 alias bump-version="bumpversion"
 alias bump="bumpversion"
 

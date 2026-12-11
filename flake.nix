@@ -32,7 +32,7 @@
           packages = mkOption {
             type = types.listOf types.str;
             default = [];
-            description = "Stow packages to symlink into home directory";
+            description = "Dotfiles packages to symlink into home directory";
           };
         };
 

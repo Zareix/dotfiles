@@ -17,13 +17,12 @@ if ! type "batcat" &>/dev/null; then
 else
     alias cat="batcat"
 fi
-alias py="python"
+alias py="python3"
 alias tf="tofu"
 alias d="docker"
 alias dc="docker compose"
 alias dup="docker compose up -d"
 alias k="kubectl"
-alias brew-update="brew update && brew upgrade && brew cleanup"
 alias npkill="bunx npkill -s last-mod"
 
 if [ "$EUID" -eq 0 ]; then
@@ -45,25 +44,19 @@ function dc-dev() {
 }
 
 function dup-dev() {
-    if [ -f "docker-compose.dev.yml" ]; then
-        docker compose -f docker-compose.dev.yml up -d
-    elif [ -f "docker-compose.dev.yaml" ]; then
-        docker compose -f docker-compose.dev.yaml up -d
-    elif [ -f "compose.dev.yaml" ]; then
-        docker compose -f compose.dev.yaml up -d
-    elif [ -f "compose.dev.yml" ]; then
-        docker compose -f compose.dev.yml up -d
-    else
-        echo "No docker-compose.dev.yml / docker-compose.dev.yaml / compose.dev.yaml / compose.dev.yml found"
-    fi
+    dc-dev up -d "$@"
 }
 
 function ippublic() {
-    curl http://ident.me
+    curl -fsS https://ident.me
 }
 
 function iplocal() {
-    ifconfig | grep "inet " | grep -i mask | awk '{print $2}' | cut -f2 -d:
+    if command -v ip &>/dev/null; then
+        ip -4 -o addr show scope global | awk '{print $4}' | cut -d/ -f1
+    else
+        ifconfig | awk '/inet / && $2 != "127.0.0.1" {print $2}'
+    fi
 }
 
 function p() {
@@ -114,11 +107,10 @@ _px() {
 }
 compdef _px px
 
-function pyenv() {
+function pyvenv() {
     if [ ! -d ".venv" ]; then
         uv venv "$@"
     fi
     source .venv/bin/activate
 }
-alias venv="pyenv"
-alias pyvenv="pyenv"
+alias venv="pyvenv"

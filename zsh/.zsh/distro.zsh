@@ -1,5 +1,7 @@
-if [[ -f /etc/os-release || -f /etc/lsb-release ]]; then
-  _distro=$(awk '/^ID=/' /etc/*-release | awk -F'=' '{ print tolower($2) }')
+if [[ -f /etc/os-release ]]; then
+  _distro=$(awk -F'=' '/^ID=/ { gsub(/"/, "", $2); print tolower($2); exit }' /etc/os-release)
+elif [[ -f /etc/lsb-release ]]; then
+  _distro=$(awk -F'=' '/^DISTRIB_ID=/ { gsub(/"/, "", $2); print tolower($2); exit }' /etc/lsb-release)
 elif [[ -f /System/Library/CoreServices/SystemVersion.plist ]]; then
   _distro="macos"
 fi

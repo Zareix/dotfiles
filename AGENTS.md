@@ -8,13 +8,13 @@ Each top-level package directory mirrors `$HOME` for `flake.nix`:
 
 - **Shared packages**:
   - `git/`: `.gitconfig` (includes `~/.gitconfig.local`), `.mygitignore`
-  - `zsh/`: `.zshrc` and `.zsh/{aliases,check_reboots,distro,env,locales}.zsh`
+  - `zsh/`: `.zshrc` and `.zsh/{aliases,distro,env,locales}.zsh`
   - `powerlevel10k/`: `.p10k.zsh`, `.zsh/p10k-custom.zsh`
   - `fastfetch/`: `.config/fastfetch/config.jsonc`
   - `nano/`: `.nanorc`
   - `agents/`: `.agents/AGENTS.md` (global agent rules), `.agents/skills/<skill>/SKILL.md` (cross-platform skills), `.gemini/config/skills.json`
 - **OS-specific packages**:
-  - `macos/`: `.zprofile`, `.zsh/macos.zsh`, `.gitconfig.local` (SSH commit signing), `.config/nix/nix.conf`, `.agents/skills/reminders-to-issues/` (Apple Reminders skill)
+  - `macos/`: `.zprofile`, `.zsh/macos.zsh`, `.gitconfig.local` (SSH commit signing), `.agents/skills/reminders-to-issues/` (Apple Reminders skill)
   - `linux/`: `.tmux.conf`, `.zsh/linux.zsh`
 - **Flake**:
   - `flake.nix`: exposes `homeManagerModules.default` (`dotfiles.enable`, `dotfiles.packages`), consumed by `github:Zareix/nixos`.
